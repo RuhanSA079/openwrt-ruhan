@@ -48,6 +48,25 @@ define Device/imx8m
 endef
 TARGET_DEVICES += imx8m
 
+define Device/asus_pe100a
+  $(call Device/Default)
+  FILESYSTEMS := squashfs ext4
+  DEVICE_VENDOR := ASUS
+  DEVICE_MODEL := PE100A
+  SUPPORTED_DEVICES := asus,pe100a
+  BOOT_SCRIPT := asus_pe100a
+  PARTITION_OFFSET := 16M
+  DEVICE_DTS := imx8mq-asus-pe100a
+  DEVICE_PACKAGES := \
+	kmod-phy-at803x kmod-igb \
+	kmod-rtc-isl1208 kmod-rtc-bq32k \
+	kmod-usb-net-qmi-wwan kmod-usb-serial-option uqmi \
+	kmod-can kmod-can-mcp251x kmod-tpm-tis-spi
+  IMAGES := img.gz
+  IMAGE/img.gz := boot-scr | boot-img-ext4 | sdcard-img-ext4 | gzip | append-metadata
+endef
+TARGET_DEVICES += asus_pe100a
+
 define Device/gateworks_venice
   $(call Device/Default)
   FILESYSTEMS := squashfs ext4

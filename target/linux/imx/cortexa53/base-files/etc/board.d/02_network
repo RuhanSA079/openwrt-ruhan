@@ -5,6 +5,10 @@ board=$(board_name)
 board_config_update
 
 case "$board" in
+asus,pe100a)
+	# eth0: FEC (SoC MAC), eth1: Intel i210 (PCIe)
+	ucidef_set_interfaces_lan_wan 'eth0' 'eth1'
+	;;
 gw,imx8mm-gw71xx-0x|\
 gateworks,imx8mp-gw71xx-2x|\
 gateworks,imx8mm-gw75xx-0x|\
