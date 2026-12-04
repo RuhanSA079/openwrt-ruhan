@@ -7,13 +7,13 @@ board_config_update
 
 case "$board" in
 asus,pe100a)
-	# eth0: FEC (SoC MAC), eth1: Intel i210 (PCIe)
-	ucidef_set_interfaces_lan_wan 'eth0' 'eth1'
+	# eth0: FEC (SoC MAC) = WAN, eth1: Intel i210 (PCIe) = LAN
+	ucidef_set_interfaces_lan_wan 'eth1' 'eth0'
 	# OCOTP MAC fuses are blank on some units: the FEC then gets a new
 	# random MAC on every boot. Use a stable one derived from the eMMC CID.
 	if [ "$(cat /sys/class/net/eth0/addr_assign_type 2>/dev/null)" = "1" ] &&
 	   [ -e /sys/class/block/mmcblk0/device/cid ]; then
-		ucidef_set_interface_macaddr "lan" \
+		ucidef_set_interface_macaddr "wan" \
 			"$(macaddr_generate_from_mmc_cid mmcblk0)"
 	fi
 	;;
