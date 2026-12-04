@@ -58,7 +58,7 @@ define Device/asus_pe100a
   PARTITION_OFFSET := 16M
   DEVICE_DTS := imx8mq-asus-pe100a
   DEVICE_PACKAGES := \
-	kmod-phy-at803x kmod-igb \
+	kmod-phy-realtek kmod-igb \
 	kmod-rtc-isl1208 kmod-rtc-bq32k \
 	kmod-usb-net-qmi-wwan kmod-usb-serial-option uqmi \
 	kmod-can kmod-can-mcp251x kmod-tpm-tis-spi

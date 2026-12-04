@@ -7,13 +7,14 @@
  * VPU/GPU) are left out as they are not useful on a router.
  *
  * Network:
- *   - eth0: FEC1 (RGMII) + Atheros AR803x PHY @ MDIO 0 (WAN)
+ *   - eth0: FEC1 (RGMII) + Realtek RTL8211F PHY @ MDIO 0 (WAN)
  *   - eth1: Intel i211 on PCIe (LAN)
  *   - WWAN: Quectel EC25 on USB
  */
 
 /dts-v1/;
 
+#include <dt-bindings/leds/common.h>
 #include "imx8mq.dtsi"
 
 / {
@@ -152,13 +153,43 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
+		/* Realtek RTL8211F */
 		ethphy0: ethernet-phy@0 {
 			compatible = "ethernet-phy-ieee802.3-c22";
 			reg = <0>;
-			qca,disable-smarteee;
-			vddio-supply = <&vddh>;
 
-			vddh: vddh-regulator {
+			/*
+			 * The ASUS BSP programs LCR = 0x091b: LED0 link +
+			 * activity, LED1 1000M link, LED2 100M link. Set up
+			 * the same as offloaded netdev triggers (01_leds).
+			 */
+			leds {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				led@0 {
+					reg = <0>;
+					color = <LED_COLOR_ID_GREEN>;
+					function = LED_FUNCTION_WAN;
+					function-enumerator = <0>;
+					linux,default-trigger = "netdev";
+				};
+
+				led@1 {
+					reg = <1>;
+					color = <LED_COLOR_ID_GREEN>;
+					function = LED_FUNCTION_WAN;
+					function-enumerator = <1>;
+					linux,default-trigger = "netdev";
+				};
+
+				led@2 {
+					reg = <2>;
+					color = <LED_COLOR_ID_GREEN>;
+					function = LED_FUNCTION_WAN;
+					function-enumerator = <2>;
+					linux,default-trigger = "netdev";
+				};
 			};
 		};
 	};

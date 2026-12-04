@@ -1,0 +1,21 @@
+. /lib/functions/uci-defaults.sh
+
+board=$(board_name)
+
+board_config_update
+
+case "$board" in
+asus,pe100a)
+	# RTL8211F LEDs on the WAN (eth0) port, as configured by the ASUS BSP
+	ucidef_set_led_netdev "wan-act" "WAN link/activity" \
+		"30be0000.ethernet-1:00:green:wan-0" "eth0" "link tx rx"
+	ucidef_set_led_netdev "wan-1000" "WAN 1000M" \
+		"30be0000.ethernet-1:00:green:wan-1" "eth0" "link_1000"
+	ucidef_set_led_netdev "wan-100" "WAN 100M" \
+		"30be0000.ethernet-1:00:green:wan-2" "eth0" "link_100"
+	;;
+esac
+
+board_config_flush
+
+exit 0
