@@ -164,20 +164,6 @@
 	};
 };
 
-&gpio1 {
-	/*
-	 * S_PLTRST: board level peripheral reset. The ASUS BSP pulses it low
-	 * at boot from a private "platform-reset" driver and then leaves it
-	 * high; just make sure peripherals are out of reset here.
-	 */
-	platform-reset-hog {
-		gpio-hog;
-		gpios = <8 GPIO_ACTIVE_HIGH>;
-		output-high;
-		line-name = "platform-reset";
-	};
-};
-
 &i2c1 {
 	clock-frequency = <100000>;
 	pinctrl-names = "default";
@@ -330,10 +316,18 @@
 	};
 };
 
-/* PCIe controller 1: on-board Intel i211 */
+/*
+ * PCIe controller 1: on-board Intel i211
+ *
+ * S_PLTRST (GPIO1_IO08) is the board-level PERST# shared by the i211 and
+ * the PI7C9X2G404 PCIe switch behind PCIe controller 2 (M.2 slot). The
+ * ASUS BSP pulses it once after the PCIe PHYs are up; let this controller
+ * do that pulse, the switch then trains while PCIe 2 waits for its link.
+ */
 &pcie0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_pcie0>;
+	reset-gpio = <&gpio1 8 GPIO_ACTIVE_LOW>;
 	clocks = <&clk IMX8MQ_CLK_PCIE1_ROOT>,
 		 <&pcie0_refclk>,
 		 <&clk IMX8MQ_CLK_PCIE1_PHY>,
@@ -342,7 +336,7 @@
 	status = "okay";
 };
 
-/* PCIe controller 2: M.2 slot (e.g. AzureWave RTL8822CE WiFi) */
+/* PCIe controller 2: PI7C9X2G404 PCIe switch -> M.2 slot (RTL8822CE WiFi) */
 &pcie1 {
 	clocks = <&clk IMX8MQ_CLK_PCIE2_ROOT>,
 		 <&pcie0_refclk>,
